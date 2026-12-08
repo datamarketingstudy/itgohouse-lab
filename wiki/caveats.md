@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | 1 | 앱 로그 시간대 | `app_events.event_at`만 UTC다. 나머지 시간 컬럼은 모두 KST | `event_at + INTERVAL 9 HOUR`로 KST로 바꾼 뒤 날짜를 자른다 |
 | 2 | 앱 로그 중복 | 같은 `event_id`가 두 번 들어간 행이 약 25만 개(약 2%) 있다 | `SELECT DISTINCT ON (event_id) * FROM app_events`로 지운다 |
-| 3 | 테스트 계정 | 직원 테스트 계정 12명의 주문 320건이 섞여 있다. 금액이 100원, 1,000원처럼 비정상인 주문이 많다 | `customers.is_test_account = false`인 고객만 쓴다. 이 컬럼 말고는 구분할 방법이 없다 |
+| 3 | 테스트 계정 | 직원 테스트 계정 12명의 주문 318건이 섞여 있다. 금액이 100원, 1,000원처럼 비정상인 주문이 많다 | `customers.is_test_account = false`인 고객만 쓴다. 이 컬럼 말고는 구분할 방법이 없다 |
 | 4 | 쿠폰 할인 기록 방식 변경 | **2025-04-01부터** `orders.discount_amount`에 쿠폰 할인이 빠졌다. 그 뒤 쿠폰 할인은 `coupon_issues.discount_applied`에만 남는다. 무료배송 쿠폰은 기간 내내 `discount_amount`에 들어가지 않고 `shipping_fee`가 0이 된다 | 할인 금액을 볼 때는 `discount_amount`와 `coupon_issues.discount_applied`를 합친다. 매출은 기간 내내 기준이 같은 `paid_amount`로 본다 |
 | 5 | 집계 테이블 매출 | `mart_daily_sales.sales`는 표준 매출과 다르다. 테스트 계정 포함, 반품 차감 없음, 배송비 제외이고, 4번 때문에 2025-04-01부터 쿠폰 할인만큼 커진다 | 공식 매출은 `orders`에서 [metrics.md](metrics.md) 정의로 다시 계산한다 |
 | 6 | 늦게 들어오는 반품 | 반품은 접수일이 되어야 `refunds`에 들어오고, 그때 주문 `status`가 `반품접수`로 바뀐다. 접수는 배송 뒤 최대 7일까지 들어온다 | 월말 주문의 반품은 다음 달에 기록된다. 그래서 어제 본 지난달 순매출과 오늘 본 값이 다를 수 있다. 월 반품률은 그달이 끝나고 7일 뒤에 본다 |

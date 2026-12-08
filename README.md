@@ -25,13 +25,13 @@ bash setup.sh
 ```
 
 `setup.sh`가 하는 일:
-1. 데이터 파일(`itgohouse-v0.4.zip`)을 이 저장소의 Releases에서 내려받아 `data/itgohouse.duckdb`로 풉니다.
+1. 데이터 파일(`itgohouse-v0.5.zip`)을 이 저장소의 Releases에서 내려받아 `data/itgohouse.duckdb`로 풉니다.
 2. Claude Code에 DuckDB MCP 서버 `itgohouse`를 이 폴더 전용으로 등록합니다. 읽기 전용이라 데이터가 바뀌지 않습니다.
 
 직접 하고 싶다면 아래 두 줄과 같습니다.
 
 ```bash
-# 1) Releases에서 itgohouse-v0.4.zip을 내려받아 data/ 폴더에 풀기
+# 1) Releases에서 itgohouse-v0.5.zip을 내려받아 data/ 폴더에 풀기
 # 2) MCP 서버 등록 (경로는 반드시 절대 경로)
 claude mcp add itgohouse --scope local -- uvx mcp-server-motherduck --db-path "$(pwd)/data/itgohouse.duckdb"
 ```
@@ -45,7 +45,7 @@ claude
 Claude Code가 열리면:
 1. `/mcp`를 입력해 `itgohouse`가 connected인지 봅니다.
 2. "잇고하우스 데이터에 어떤 테이블이 있는지 보여 줘"라고 물어봅니다.
-3. "2026년 11월 매출과 주문 수를 알려 줘"라고 물어봅니다. 위키 정의대로 계산하면 테스트 계정을 뺀 매출 935,197,633원, 주문 22,275건이 나옵니다.
+3. "2026년 11월 매출과 주문 수를 알려 줘"라고 물어봅니다. 위키 정의대로 계산하면 테스트 계정을 뺀 매출 937,689,470원, 주문 22,265건이 나옵니다.
 
 처음 실행할 때 MCP 서버를 내려받느라 연결까지 몇십 초 걸릴 수 있습니다.
 
@@ -62,7 +62,8 @@ Claude Code가 열리면:
 
 | 버전 | 기간 | 내려받기 |
 | --- | --- | --- |
-| v0.4 (현재) | 2024-01-01 ~ 2026-12-04 | Releases의 `itgohouse-v0.4.zip`. 블랙프라이데이·명절·카테고리 기획전 쿠폰을 행사 기간에 직접 받는 방식으로 바꿈 |
+| v0.5 (현재) | 2024-01-01 ~ 2026-12-04 | Releases의 `itgohouse-v0.5.zip`. 행사 기간의 주문 흐름을 더 실제처럼 다듬음 |
+| v0.4 | 2024-01-01 ~ 2026-12-04 | Releases의 `itgohouse-v0.4.zip`. 블랙프라이데이·명절·카테고리 기획전 쿠폰을 행사 기간에 직접 받는 방식으로 바꿈 |
 | v0.3 | 2024-01-01 ~ 2026-12-04 | Releases의 `itgohouse-v0.3.zip`. 상품 9개 카테고리 294개, 쿠폰 8종 |
 | v0.2 | 2024-01-01 ~ 2026-12-04 | Releases의 `itgohouse-v0.2.zip`. 상품 6개 카테고리 48개, 쿠폰 2종 |
 
