@@ -49,12 +49,25 @@ Claude Code가 열리면:
 
 처음 실행할 때 MCP 서버를 내려받느라 연결까지 몇십 초 걸릴 수 있습니다.
 
+## SQL 도구로 직접 조회하기 (선택)
+
+데이터 파일 `data/itgohouse.duckdb`는 DBeaver 같은 SQL 도구로도 열 수 있습니다. AI가 짠 SQL을 직접 돌려 보거나, 데이터를 손으로 훑어볼 때 씁니다.
+
+1. DBeaver에서 **새 데이터베이스 연결 → DuckDB**를 고르고 Path에 `data/itgohouse.duckdb`를 지정합니다.
+2. Driver properties에 `duckdb.read_only` = `true`를 넣어 읽기 전용으로 엽니다.
+3. 데이터 구조를 파악하는 첫 조회 SQL 여섯 개를 실행해 봅니다.
+
+화면별 설정 방법, 조회 SQL, 자주 나는 오류는 [DBeaver로 직접 SQL 조회하기](docs/dbeaver.md)에 정리했습니다.
+
+![DBeaver 조회 화면](docs/images/dbeaver/08-q1-tables.png)
+
 ## 폴더 구조
 
 | 경로 | 내용 |
 | --- | --- |
 | `CLAUDE.md` | Claude Code가 이 폴더에서 자동으로 읽는 지침. 위키를 불러온다 |
 | `wiki/` | 데이터 위키: 회사 소개, 테이블 사전, 지표 정의, 주의사항, 분석 기록 |
+| `docs/` | DBeaver 연결 안내 같은 보조 문서와 그림 |
 | `data/` | 데이터 파일 자리 (`setup.sh`가 채움, 저장소에는 올라가지 않음) |
 | `setup.sh` | 데이터 내려받기와 MCP 등록 |
 
