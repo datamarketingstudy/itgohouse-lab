@@ -8,8 +8,8 @@
 | --- | --- |
 | 테스트 계정 | 뺀다. `customers.is_test_account = true`인 고객의 주문은 계산에 넣지 않는다 |
 | 날짜 기준 | 주문 지표는 `orders.ordered_at`(KST) 기준. 앱 로그는 UTC라서 9시간을 더해 KST로 바꾼 뒤 날짜를 자른다 |
-| 월 단위 지표 | 끝난 달만 본다. 기준일(2026-12-04)이 들어 있는 2026년 12월은 아직 끝나지 않았으므로 뺀다 |
-| 기간을 말하지 않은 질문 | 가장 최근에 끝난 달(2026년 11월)로 계산하고, 그렇게 했다고 밝힌다 |
+| 월 단위 지표 | 데이터는 2026-12-31에 끝나므로 2024년 1월부터 2026년 12월까지 36개월이 모두 끝난 달이다 |
+| 기간을 말하지 않은 질문 | 가장 최근 달(2026년 12월)로 계산하고, 그렇게 했다고 밝힌다 |
 | 금액 | 원 단위. 부가세 구분 없음 |
 
 ## 매출
@@ -67,7 +67,7 @@ first AS (
   FROM o JOIN customers c USING (customer_id)
   WHERE c.signup_at >= DATE '2024-01-01'
   GROUP BY 1
-  HAVING MIN(o.ordered_at) < DATE '2026-12-04' - INTERVAL 60 DAY
+  HAVING MIN(o.ordered_at) < DATE '2026-12-31' - INTERVAL 60 DAY
 )
 SELECT AVG(CASE WHEN EXISTS (
          SELECT 1 FROM o WHERE o.customer_id = f.customer_id
