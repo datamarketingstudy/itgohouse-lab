@@ -1,0 +1,5 @@
+# 데이터 파일은 GitHub Releases에서 내려받는다 (setup.sh)
+data/*
+!data/.gitkeep
+*.zip
+.DS_Store
