@@ -6,7 +6,7 @@
 set -euo pipefail
 
 REPO="datamarketingstudy/itgohouse-lab"
-VERSION="v0.2"
+VERSION="v0.3"
 ZIP="itgohouse-${VERSION}.zip"
 DB="data/itgohouse.duckdb"
 MCP_NAME="itgohouse"

@@ -96,6 +96,14 @@ FROM first f;
 | 정기배송 해지율(월) | 그달 해지한 계약 수 ÷ 그달 초 이용 중인 계약 수 |
 | 잇고패스 회원 수 | 기준 시점에 `started_at ≤ 시점`이고 `ended_at`이 비었거나 시점 뒤인 고객 수 |
 
+## 쿠폰
+
+| 지표 | 정의 |
+| --- | --- |
+| 쿠폰 사용 주문 비율 | 일반 주문 중 `orders.coupon_id`가 있는 주문 수 ÷ 일반 주문 수. 정기배송 주문에는 쿠폰을 쓸 수 없으므로 분모에서 뺀다 |
+| 쿠폰 사용률 | 쓴 발급 수(`coupon_issues.used_order_id`가 있는 행) ÷ 발급 수. 쿠폰 종류(`coupons.name`, `type`)별로 나눠 본다 |
+| 쿠폰 할인 금액 | `SUM(coupon_issues.discount_applied)`. 2025-04-01 전에는 `orders.discount_amount`에도 들어 있으므로 둘을 더하면 두 번 센다. [caveats.md](caveats.md) 4번 |
+
 ## CRM 캠페인
 
 모두 `send_group = '발송'`인 고객만 분모로 씁니다. 같은 고객이 같은 캠페인을 여러 번 열어도 1명으로 셉니다.
