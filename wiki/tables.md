@@ -149,6 +149,7 @@
 | `review_id` | 리뷰 ID |
 | `order_id`, `product_id` | 리뷰를 남긴 주문과 상품 |
 | `rating` | 별점 1~5 |
+| `content` | 리뷰 본문. 고객이 쓴 그대로라 짧거나 띄어쓰기가 없는 글도 있다. [caveats.md](caveats.md) |
 | `created_at` | 작성 시각 |
 
 ## 마케팅

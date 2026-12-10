@@ -25,13 +25,13 @@ bash setup.sh
 ```
 
 `setup.sh`가 하는 일:
-1. 데이터 파일(`itgohouse-v0.6.zip`)을 이 저장소의 Releases에서 내려받아 `data/itgohouse.duckdb`로 풉니다.
+1. 데이터 파일(`itgohouse-v0.7.zip`)을 이 저장소의 Releases에서 내려받아 `data/itgohouse.duckdb`로 풉니다.
 2. Claude Code에 DuckDB MCP 서버 `itgohouse`를 이 폴더 전용으로 등록합니다. 읽기 전용이라 데이터가 바뀌지 않습니다.
 
 직접 하고 싶다면 아래 두 줄과 같습니다.
 
 ```bash
-# 1) Releases에서 itgohouse-v0.6.zip을 내려받아 data/ 폴더에 풀기
+# 1) Releases에서 itgohouse-v0.7.zip을 내려받아 data/ 폴더에 풀기
 # 2) MCP 서버 등록 (경로는 반드시 절대 경로)
 claude mcp add itgohouse --scope local -- uvx mcp-server-motherduck --db-path "$(pwd)/data/itgohouse.duckdb"
 ```
@@ -75,6 +75,8 @@ Claude Code가 열리면:
 
 | 버전 | 기간 | 내려받기 |
 | --- | --- | --- |
-| v0.6 (현재) | 2024-01-01 ~ 2026-12-31 | Releases의 `itgohouse-v0.6.zip` |
+| v0.7 (현재) | 2024-01-01 ~ 2026-12-31 | Releases의 `itgohouse-v0.7.zip`. v0.6에 리뷰 본문(`reviews.content`)을 더했고, 다른 숫자는 v0.6과 같습니다 |
+
+이전 버전을 이미 받았다면 `data/itgohouse.duckdb`를 지우고 `bash setup.sh`를 다시 실행하면 새 버전으로 바뀝니다.
 
 잇고하우스는 실제로 있는 회사가 아닙니다. 고객, 주문, 상품은 모두 시뮬레이션으로 만든 가상 데이터입니다.
